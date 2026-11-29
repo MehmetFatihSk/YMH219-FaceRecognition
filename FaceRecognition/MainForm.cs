@@ -9,6 +9,10 @@ namespace FaceRecognition;
 /// </summary>
 public class MainForm : Form
 {
+    // Kamera modunda yuz kaydetme ve sonuc listesi yenileme araliklari tanimlandi.
+    private static readonly TimeSpan AutoSaveInterval = TimeSpan.FromSeconds(2);
+    private static readonly TimeSpan ResultRefreshInterval = TimeSpan.FromMilliseconds(400);
+
     private readonly CameraService _camera = new();
     private readonly FaceRecognizerService _recognizer = new();
     private readonly FaceDataset _dataset = new(FaceDataset.GetDefaultFolder());
@@ -339,14 +343,14 @@ public class MainForm : Form
             _lastResults = results;
         }
 
-        if (_saveFacesCheck.Checked && results.Count > 0 && DateTime.Now - _lastAutoSave > TimeSpan.FromSeconds(2))
+        if (_saveFacesCheck.Checked && results.Count > 0 && DateTime.Now - _lastAutoSave > AutoSaveInterval)
         {
             _lastAutoSave = DateTime.Now;
             SaveDetectedFaces(mirrored, results);
         }
 
         // Sonuc listesinin cok sik yenilenmesi engellendi.
-        bool updateList = DateTime.Now - _lastResultUpdate > TimeSpan.FromMilliseconds(400);
+        bool updateList = DateTime.Now - _lastResultUpdate > ResultRefreshInterval;
         if (updateList)
         {
             _lastResultUpdate = DateTime.Now;

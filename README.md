@@ -36,12 +36,19 @@ FaceRecognition/
     FaceAnalyzer.cs             Algılama ve tanıma adımlarının birleştirilmesi
 ```
 
+## Nesne Tabanlı Tasarım
+
+- **Tek sorumluluk:** Kamera okuma (`CameraService`), yüz algılama (`FaceDetector`), ön işleme (`FacePreprocessor`), veri kümesi (`FaceDataset`) ve tanıma (`FaceRecognizerService`) ayrı sınıflarda tutulur.
+- **Birleştirme (composition):** `FaceAnalyzer`, algılayıcı ve tanıyıcı nesnelerini bir araya getirerek tek bir analiz işlemi sunar.
+- **Kaynak yönetimi:** OpenCV nesneleri kullanan sınıflar `IDisposable` arayüzünü uygular ve kullanılan bellek serbest bırakılır.
+- **Kayıt (record) türleri:** Analiz sonuçları değiştirilemez `FaceResult` ve `FacePrediction` kayıtlarıyla taşınır.
+
 ## Kurulum ve Çalıştırma
 
 1. .NET 8 SDK veya Visual Studio 2022 (".NET masaüstü geliştirme" iş yükü) kurulu olmalıdır. 64 bit Windows gereklidir.
 2. Depo klonlanır:
    ```
-   git clone https://github.com/<kullanici-adi>/YMH219-FaceRecognition.git
+   git clone https://github.com/MehmetFatihSk/YMH219-FaceRecognition.git
    ```
 3. Visual Studio ile `YMH219-FaceRecognition.sln` açılır ve `F5` ile çalıştırılır. NuGet paketleri otomatik olarak geri yüklenir.
 4. Komut satırından çalıştırmak için:
